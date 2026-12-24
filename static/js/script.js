@@ -1,0 +1,235 @@
+// ===============================
+// ENVELOPE
+// ===============================
+
+const envelope = document.getElementById("envelope");
+
+const instruction = document.getElementById("instruction");
+
+const musicSection = document.getElementById("musicSection");
+
+const mainScene = document.getElementById("mainScene");
+
+const englishText = document.getElementById("englishText");
+
+const arabicText = document.getElementById("arabicText");
+
+const endingText = document.getElementById("endingText");
+
+let isOpened = false;
+
+
+// ===============================
+// LETTER CONTENT
+// ===============================
+
+const arabicMessage = "لووووللييي  حبيبي حبيت نهديك الرساله هذي مع الاغنيه الي تحبيها ونحب نقولك انك احسن بنت خاله واحسن صديقه ومشعارفه شن نزيد و نقول لكن نحبك هلبا هلبا وقفتي معاي واجد كنتي ديما معاي من واحني صغار انتي النعمه الي في حياتي مستحملتني وتهوني عليا ومستحمله اختياراتي المعفنه المهم السنه هذي كانت سنه صعبه لكن انتي هونتيها عليا واني هونت عليك مستاحشتك و نحبك و ان شاء الله السنه الجديده تكون سنه خير عليك و تتحقق كل امنياتك يارب نحبككك واجد";
+
+const endingMessage =
+    "With love, always ♡";
+
+
+// ===============================
+// TYPEWRITER EFFECT
+// ===============================
+
+function typeText(element, text, speed, callback) {
+
+    let index = 0;
+
+    function writeCharacter() {
+
+        if (index < text.length) {
+
+            element.textContent += text.charAt(index);
+
+            index++;
+
+            setTimeout(writeCharacter, speed);
+
+        } else {
+
+            if (callback) {
+                callback();
+            }
+
+        }
+
+    }
+
+    writeCharacter();
+
+}
+
+// ===============================
+// OPEN ENVELOPE
+// ===============================
+
+envelope.addEventListener("click", function () {
+
+    if (isOpened) return;
+
+    isOpened = true;
+
+    envelope.classList.add("open");
+
+    playSong();
+    rainRoses();
+
+    mainScene.classList.add("opened");
+
+    instruction.textContent = "A little surprise for you ♡";
+    instruction.style.opacity = "0";
+
+    setTimeout(function () {
+
+    musicSection.classList.add("show");
+const photos = document.querySelectorAll(".memory-photo");
+
+photos.forEach((photo, index) => {
+    setTimeout(() => {
+        photo.classList.add("show-photo");
+    }, index * 1000);
+});
+    typeText(
+        arabicText,
+        arabicMessage,
+        35,
+
+            function () {
+
+                setTimeout(function () {
+
+                        
+                    typeText(
+                        endingText,
+                        endingMessage,
+                        85,
+
+                        
+                    );
+
+                }, 400);
+
+            }
+        );
+
+    }, 2600);
+
+});
+
+
+// ===============================
+// SPOTIFY PLAYER
+// ===============================
+
+window.onSpotifyIframeApiReady = (IFrameAPI) => {
+
+    const element = document.getElementById("spotify-player");
+
+    const options = {
+
+        uri: "spotify:track:2PPN1HFpVotjq7oJIqQbnx",
+
+        width: "100%",
+
+        height: 152
+
+    };
+
+    IFrameAPI.createController(
+
+        element,
+
+        options,
+
+        (controller) => {
+
+            spotify = controller;
+
+            controller.addListener(
+
+                "playback_update",
+
+                (event) => {
+
+                    if (event.data.isPaused) {
+
+                        stopVinyl();
+
+                    } else {
+
+                        startVinyl();
+
+                    }
+
+                }
+
+            );
+
+        }
+
+    );
+
+};
+
+// ===============================
+// SONG
+// ===============================
+
+const song = document.getElementById("song");
+let spotify = null;
+let hasSong = true;   // becomes false if static/song.mp3 is missing
+
+function noSong() { hasSong = false; }
+song.addEventListener("error", noSong);
+if (song.error) noSong();
+
+song.addEventListener("canplay", () => {
+    document.querySelector(".spotify-player").style.display = "none";
+});
+song.addEventListener("play", startVinyl);
+song.addEventListener("pause", stopVinyl);
+
+function playSong() {
+    if (hasSong) {
+        song.play().catch(() => { if (spotify) spotify.play(); });
+    } else if (spotify) {
+        spotify.play();
+    }
+}
+
+// tap the record to pause / play
+vinyl.addEventListener("click", () => {
+    if (!hasSong) { if (spotify) spotify.togglePlay(); return; }
+    song.paused ? song.play() : song.pause();
+});
+song.load();
+
+
+// ===============================
+// HEARTS AND ROSES
+// ===============================
+
+function drop(symbol, className, seconds, delay) {
+    const item = document.createElement("span");
+    item.textContent = symbol;
+    item.className = className;
+    item.style.left = Math.random() * 100 + "%";
+    item.style.fontSize = 16 + Math.random() * 22 + "px";
+    item.style.animationDuration = seconds + "s";
+    item.style.animationDelay = delay + "s";
+    document.querySelector(".background").appendChild(item);
+    return item;
+}
+
+for (let i = 0; i < 22; i++) {
+    drop("♥", "heart", 10 + Math.random() * 10, -Math.random() * 20);
+}
+
+function rainRoses() {
+    for (let i = 0; i < 45; i++) {
+        const rose = drop("🌹", "rose", 4 + Math.random() * 3, Math.random() * 4);
+        rose.addEventListener("animationend", () => rose.remove());
+    }
+}
