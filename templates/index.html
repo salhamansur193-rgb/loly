@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Words From My Heart To Yours</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Great+Vibes&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background">
+        <div class="stars"></div>
+    </div>
+
+    <main class="container">
+
+        <header class="header">
+            <h1>Words From My Heart To Yours</h1>
+            <p class="subtitle">
+                A little surprise made just for you ♡
+            </p>
+        </header>
+
+
+        <!-- MAIN SCENE -->
+
+        <section class="main-scene" id="mainScene">
+
+            <!-- ENVELOPE LEFT -->
+
+            <div class="envelope-area">
+
+                <div class="envelope" id="envelope">
+
+                    <div class="envelope-back"></div>
+
+                    <div class="envelope-front"></div>
+
+                    <div class="envelope-flap"></div>
+
+                    <div class="seal">♡</div>
+
+                </div>
+
+                <p class="instruction" id="instruction">
+                    Click to open your letter
+                </p>
+
+            </div>
+
+
+            <!-- LETTER -->
+
+            <div class="letter" id="letter">
+
+                        <h2>To Someone Special laila ♡</h2>
+
+                        <div class="letter-content">
+
+                            <div class="letter-content">
+
+    <div class="memory-photos">
+
+        <img src="{{ url_for('static', filename='images/photo1.jpeg') }}" class="memory-photo photo-one">
+
+        <img src="{{ url_for('static', filename='images/photo2.jpeg') }}" class="memory-photo photo-two">
+
+        <img src="{{ url_for('static', filename='images/photo3.jpeg') }}" class="memory-photo photo-three">
+
+        <img src="{{ url_for('static', filename='images/photo4.jpeg') }}" class="memory-photo photo-four">
+
+    </div>
+
+    <p id="englishText"></p>
+
+    <p id="arabicText"
+       class="arabic-message"
+       dir="rtl"></p>
+
+    <p id="endingText"
+       class="ending"></p>
+
+</div>
+
+                    </div>
+
+
+            <!-- MUSIC SECTION -->
+
+            <section class="music-section" id="musicSection">
+
+                <div class="music-heading">
+                
+                    <p>♡ I LOVE YOU ♡</p>
+                </div>
+
+                <div class="music-content">
+<!-- VINYL -->
+
+<div class="vinyl-container">
+
+    <div class="vinyl" id="vinyl">
+
+        <div class="vinyl-grooves"></div>
+
+        <div class="vinyl-label">
+
+            <img src="{{ url_for('static', filename='images/cover.jpeg') }}"
+                 class="vinyl-cover"
+                 alt="Album Cover">
+
+        </div>
+
+    </div>
+
+</div>
+
+                    </div>
+
+                    <!-- QUOTE -->
+
+                    <div class="music-quote">
+
+                        <span class="quote-heart">♡</span>
+
+                    </div>
+
+                </div>
+
+
+        <footer>
+            Made with love ♡
+        </footer>
+
+    </main>
+
+
+    <audio id="song" loop preload="auto"
+           src="{{ url_for('static', filename='song.mp3') }}"></audio>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
